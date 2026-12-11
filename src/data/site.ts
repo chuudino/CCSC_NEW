@@ -732,6 +732,82 @@ export const recurringEvents: RecurringEvent[] = [
 
 export const notices: Notice[] = [
   {
+    "sourceKey": "notice:70948",
+    "sourceUrl": "https://ccsc.org.tw/?p=70948",
+    "sourceKind": "mixed",
+    "links": [
+      {
+        "label": "官方活動海報（PDF）",
+        "url": "https://ccsc.org.tw/wp-content/uploads/2026/12/%E5%8F%B0%E5%8C%97%E5%88%86%E6%9C%83_2026%E5%B9%B412%E6%9C%88%E4%BE%8B%E6%9C%83%E6%B5%B7%E5%A0%B1.pdf"
+      }
+    ],
+    "slug": "official-notice-70948",
+    "date": "2026-12-09",
+    "title": "台北分會 12 月例會｜朝聖之旅",
+    "group": "台北分會",
+    "groupSlug": "taipei",
+    "excerpt": "12 月 20 日 14:55 開始，15:00 由劉佩珊會員分享「朝聖之旅」。",
+    "content": [
+      "15:45 交流及慶祝聖誕，17:00 感恩聖祭並舉行補奉獻禮，18:00 共融晚餐與慶生會。"
+    ]
+  },
+  {
+    "sourceKey": "notice:70937",
+    "sourceUrl": "https://ccsc.org.tw/?p=70937",
+    "sourceKind": "image",
+    "links": [
+      {
+        "label": "官方活動海報（圖片）",
+        "url": "https://ccsc.org.tw/wp-content/uploads/2026/12/2027%E5%B9%B41%E6%9C%88-%E5%8F%B0%E4%B8%AD%E5%88%86%E6%9C%83%E6%9C%88%E4%BE%8B%E6%9C%83-%E9%80%9A%E7%9F%A5.jpg"
+      }
+    ],
+    "slug": "official-notice-70937",
+    "date": "2026-12-06",
+    "title": "台中分會 1 月例會｜由愛出發：苗栗關懷及朝聖之旅",
+    "group": "台中分會",
+    "groupSlug": "taichung",
+    "excerpt": "2027 年 1 月 9 日 09:10 在苗栗火車站集合。",
+    "content": [
+      "行程包括北苗天主堂、頭屋洛雷托朝聖地、雅聞玫瑰森林與明德水庫，預計 17:00 左右抵達北苗火車站搭車返程。"
+    ]
+  },
+  {
+    "sourceKey": "notice:70928",
+    "sourceUrl": "https://ccsc.org.tw/?p=70928",
+    "sourceKind": "text",
+    "links": [],
+    "slug": "official-notice-70928",
+    "date": "2026-12-05",
+    "title": "北美分會歲末靈修｜韓清平神父教會歷史講座",
+    "group": "北美分會",
+    "groupSlug": "north-america",
+    "excerpt": "北美分會安排兩場韓清平神父的教會歷史講座。",
+    "content": [
+      "美東時間：2026 年 12 月 17 日與 12 月 31 日，20:00–23:00。",
+      "台灣時間：2026 年 12 月 18 日與 2027 年 1 月 1 日，09:00–12:00。原公告亦附 2027 年線上活動安排。"
+    ]
+  },
+  {
+    "sourceKey": "notice:70922",
+    "sourceUrl": "https://ccsc.org.tw/?p=70922",
+    "sourceKind": "mixed",
+    "links": [
+      {
+        "label": "月例會剪影（PDF）",
+        "url": "https://ccsc.org.tw/wp-content/uploads/2026/11/2026-11-15-%E5%8F%B0%E5%8C%97%E5%88%86%E6%9C%83%E6%9C%88%E4%BE%8B%E6%9C%83%E5%89%AA%E5%BD%B1-1.pdf"
+      }
+    ],
+    "slug": "official-notice-70922",
+    "date": "2026-11-24",
+    "title": "台北分會 11 月例會剪影",
+    "group": "台北分會",
+    "groupSlug": "taipei",
+    "excerpt": "11 月 15 日，尹美琪修女分享依納爵神操的原則與基礎。",
+    "content": [
+      "活動剪影含靈修講座、會員分享、共融彌撒及慶生。"
+    ]
+  },
+  {
     "slug": "official-notice-70918",
     "date": "2026-11-10",
     "title": "2026 靜山共融營剪影",
@@ -1479,6 +1555,20 @@ export const publications: Publication[] = [
 
 export const articles: Article[] = [
   {
+    "slug": "prayer-2026-12",
+    "category": "默觀月訊",
+    "title": "神修默觀祈禱小組2026年12月訊《Jean Lafrance 向隱密中的天父祈禱》－ 得救之道",
+    "author": "神修默觀祈禱小組",
+    "date": "2026-11-25",
+    "excerpt": "徐琪提供 12 月月訊，延續 Jean Lafrance《向隱密中的天父祈禱》的「得救之道」，默想祈禱中人與天主彼此注視的關係。",
+    "content": [
+      "本月選讀聚焦於在祈禱中敞開內心，讓天主看見自己深處，並在愛中回應。原文收錄聖詠、福音等經文和閱讀節選。"
+    ],
+    "sourceUrl": "https://ccsc.org.tw/?p=70926",
+    "sourceKey": "notice:70926",
+    "sourceKind": "text"
+  },
+  {
     "slug": "prayer-2026-11",
     "category": "默觀月訊",
     "title": "神修默觀祈禱小組2026年11月訊《Jean Lafrance 向隱密中的天父祈禱》－ 得救之道",
@@ -1951,7 +2041,7 @@ export const aboutContent = {
 
 export const contentSource = {
   "url": "https://ccsc.org.tw/",
-  "checkedAt": "2026-10-16",
+  "checkedAt": "2026-12-11",
   "calendarYear": 2026
 }
 
@@ -1963,6 +2053,46 @@ export const activityCategories = [
 ]
 // 已公開來源的活動歸檔對照。活動日期只採有來源支持的日期。
 export const noticeArchive = {
+  "official-notice-70948": {
+    "kind": "upcoming",
+    "category": "culture",
+    "groupIds": [
+      "taipei"
+    ],
+    "date": "2026-12-20",
+    "datePrecision": "day",
+    "location": "長安天主堂（台北市林森北路 73 號 2 樓）"
+  },
+  "official-notice-70937": {
+    "kind": "upcoming",
+    "category": "service",
+    "groupIds": [
+      "taichung"
+    ],
+    "date": "2027-01-09",
+    "datePrecision": "day",
+    "location": "苗栗火車站（集合）"
+  },
+  "official-notice-70928": {
+    "kind": "notice",
+    "category": "formation",
+    "groupIds": [
+      "north-america"
+    ],
+    "date": "",
+    "datePrecision": "unknown",
+    "location": "線上"
+  },
+  "official-notice-70922": {
+    "kind": "record",
+    "category": "culture",
+    "groupIds": [
+      "taipei"
+    ],
+    "date": "2026-11-15",
+    "datePrecision": "day",
+    "location": "長安天主堂"
+  },
   "official-notice-70918": {
     "kind": "record",
     "category": "retreat",

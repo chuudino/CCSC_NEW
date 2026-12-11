@@ -1,6 +1,82 @@
 {
   "source_root": "https://ccsc.org.tw/",
   "records": {
+    "notices/official-notice-70948": {
+      "source_key": "notice:70948",
+      "source_url": "https://ccsc.org.tw/?p=70948",
+      "source_fingerprint": "7cab8abfe4f0fadb7a72f93a6b402b61a1952544cdb1414fac3cf4e4124a7aa8",
+      "last_applied_at": "2026-12-11T02:31:21.513872+00:00",
+      "fields": [
+        "title",
+        "date",
+        "excerpt",
+        "content",
+        "links",
+        "activity_kind",
+        "activity_date",
+        "group"
+      ]
+    },
+    "notices/official-notice-70937": {
+      "source_key": "notice:70937",
+      "source_url": "https://ccsc.org.tw/?p=70937",
+      "source_fingerprint": "a78ce8c0689d389fcb6b9dda4fe59f870539c598d2f656d9479c39a6a70832d1",
+      "last_applied_at": "2026-12-11T02:31:21.513872+00:00",
+      "fields": [
+        "title",
+        "date",
+        "excerpt",
+        "content",
+        "links",
+        "activity_kind",
+        "activity_date",
+        "group"
+      ]
+    },
+    "notices/official-notice-70928": {
+      "source_key": "notice:70928",
+      "source_url": "https://ccsc.org.tw/?p=70928",
+      "source_fingerprint": "ab48a44f74a362b9ef5e48b415fe9af7272dc2fec1e0bb8d5abf6c7ba936dc7d",
+      "last_applied_at": "2026-12-11T02:31:21.513872+00:00",
+      "fields": [
+        "title",
+        "date",
+        "excerpt",
+        "content",
+        "links",
+        "activity_kind",
+        "activity_date",
+        "group"
+      ]
+    },
+    "notices/official-notice-70922": {
+      "source_key": "notice:70922",
+      "source_url": "https://ccsc.org.tw/?p=70922",
+      "source_fingerprint": "5ce1b13434bba6c11294cc6b9939de3bcbdacde1c86215989a594e3ed046f196",
+      "last_applied_at": "2026-12-11T02:31:21.513872+00:00",
+      "fields": [
+        "title",
+        "date",
+        "excerpt",
+        "content",
+        "links",
+        "activity_kind",
+        "activity_date",
+        "group"
+      ]
+    },
+    "articles/prayer-2026-12": {
+      "source_key": "notice:70926",
+      "source_url": "https://ccsc.org.tw/?p=70926",
+      "source_fingerprint": "8cae2a19063b91c71a1f7b6d850394183c0d16eb49ba84b9645a57d004eede16",
+      "last_applied_at": "2026-12-11T02:31:21.513872+00:00",
+      "fields": [
+        "title",
+        "date",
+        "excerpt",
+        "content"
+      ]
+    },
     "notices/official-notice-70786": {
       "source_key": "notice:70786",
       "source_url": "https://ccsc.org.tw/?p=70786",

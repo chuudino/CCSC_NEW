@@ -13,11 +13,11 @@ const owner={'oai-authenticated-user-id':'owner','oai-authenticated-user-email':
 const request=(input)=>new Request(origin+'/api/content',{method:'POST',headers:{...owner,'Content-Type':'application/json',Origin:origin},body:JSON.stringify(input)});
 function storage(initial=null){let state=structuredClone(initial),etag=initial?1:0,writes=0;return {get state(){return state},get writes(){return writes},BUCKET:{async get(){return state?{etag:String(etag),json:async()=>structuredClone(state)}:null},async put(key,value,opts){if(state?opts.onlyIf.etagMatches!==String(etag):opts.onlyIf.etagDoesNotMatch!=='*')return null;state=JSON.parse(value);etag++;writes++;return {etag:String(etag)}}}}}
 
-test('all 46 sources have stable IDs, real date precision, units and topics',()=>{
- assert.equal(archive.length,46);assert.equal(new Set(archive.map(x=>x.id)).size,46);
- assert.equal(archive.filter(x=>x.draft.kind==='record').length,38);
- assert.equal(archive.filter(x=>x.draft.kind==='notice').length,7);
- assert.equal(archive.filter(x=>x.draft.kind==='upcoming').length,1);
+test('all 50 sources have stable IDs, real date precision, units and topics',()=>{
+ assert.equal(archive.length,50);assert.equal(new Set(archive.map(x=>x.id)).size,50);
+ assert.equal(archive.filter(x=>x.draft.kind==='record').length,39);
+ assert.equal(archive.filter(x=>x.draft.kind==='notice').length,8);
+ assert.equal(archive.filter(x=>x.draft.kind==='upcoming').length,3);
  for(const item of archive){assert.doesNotThrow(()=>mod.validate(item.draft));assert.ok(item.draft.body.length);assert.ok(item.draft.sourceUrl);assert.equal(item.draft.legacySlugs.length,1);assert.ok(data.notices.some(x=>x.slug===item.draft.legacySlugs[0]&&x.date===item.draft.publishedDate));}
  const september=archive.find(x=>x.id==='archive-notice-70786').draft;
  assert.equal(september.date,'2026-09');assert.equal(september.datePrecision,'month');assert.equal(september.publishedDate,'2026-10-12');
@@ -34,8 +34,8 @@ test('migration persists once and preserves every saved draft, approval and hidd
  const initial={revision:12,items:[{id:'custom',draft:{kind:'plan',title:'自己的未核定資料',date:'2026-11-02'},version:5},hidden]};
  const env=storage(initial);
  let r=await mod.default.fetch(new Request(origin+'/api/content'),env);let pub=await r.json();
- assert.equal(env.writes,1);assert.equal(env.state.revision,13);assert.equal(env.state.items.length,47);
- assert.equal(pub.items.length,45);assert.ok(!pub.items.some(x=>x.id===hidden.id));
+ assert.equal(env.writes,1);assert.equal(env.state.revision,13);assert.equal(env.state.items.length,51);
+ assert.equal(pub.items.length,49);assert.ok(!pub.items.some(x=>x.id===hidden.id));
  assert.deepEqual(env.state.items[0],{...initial.items[0],draft:{...initial.items[0].draft,groupIds:[]}});
  assert.equal(env.state.items[1].draft.body,'使用者下架後保留的草稿');assert.equal(env.state.items[1].version,8);
  await mod.default.fetch(new Request(origin+'/api/content'),env);assert.equal(env.writes,1);
@@ -54,14 +54,14 @@ test('import edits remain drafts until approved, retain old URLs and links, and 
  pub=await (await mod.default.fetch(new Request(origin+'/api/content'),env)).json();
  const updated=pub.items.find(x=>x.id===id);assert.equal(updated.body,'本站更新內容');assert.equal(updated.category,'service');assert.deepEqual(updated.legacySlugs,['wyd-2027-sponsorship']);assert.equal(updated.links.length,2);
  await mod.default.fetch(request({action:'unpublish',revision:state.revision,id}),env);
- pub=await (await mod.default.fetch(new Request(origin+'/api/content'),env)).json();assert.ok(!pub.items.some(x=>x.id===id));assert.equal(env.state.items.length,46);
+ pub=await (await mod.default.fetch(new Request(origin+'/api/content'),env)).json();assert.ok(!pub.items.some(x=>x.id===id));assert.equal(env.state.items.length,50);
 });
 
 test('migration retries compare-and-swap conflicts and keeps the concurrent edit',async()=>{
  let state={revision:3,items:[]},etag=1,puts=0;
  const env={BUCKET:{async get(){return {etag:String(etag),json:async()=>structuredClone(state)}},async put(key,value,opts){puts++;if(puts===1){state={revision:4,items:[{id:'concurrent',version:9,draft:{title:'另一位管理者剛儲存',groupIds:['taipei']}}]};etag++;return null;}if(opts.onlyIf.etagMatches!==String(etag))return null;state=JSON.parse(value);etag++;return {etag:String(etag)}}}};
  const r=await mod.default.fetch(new Request(origin+'/api/content/admin',{headers:owner}),env);assert.equal(r.status,200);
- const result=await r.json();assert.equal(result.items.length,47);assert.equal(result.revision,5);assert.equal(result.items[0].draft.title,'另一位管理者剛儲存');assert.equal(result.items[0].version,9);assert.equal(puts,2);
+ const result=await r.json();assert.equal(result.items.length,51);assert.equal(result.revision,5);assert.equal(result.items[0].draft.title,'另一位管理者剛儲存');assert.equal(result.items[0].version,9);assert.equal(puts,2);
 });
 
 test('partial dates never invent a day; event previews require full dates and unsafe links fail',()=>{
@@ -73,7 +73,7 @@ test('partial dates never invent a day; event previews require full dates and un
  assert.throws(()=>mod.validate({...item,sourceUrl:'javascript:alert(1)'}));
  assert.throws(()=>mod.validate({...item,links:[{label:'無效',url:'data:text/html,hi'}]}));
  assert.throws(()=>mod.validate({...item,category:'unknown-topic'}));
- assert.equal(mod.validate({...archive[1].draft,date:'',datePrecision:'unknown'},true).date,'');
+ assert.equal(mod.validate({...item,date:'',datePrecision:'unknown'},true).date,'');
 });
 
 test('reviewed lecture update keeps the public route and preserves a pending draft', () => {
@@ -108,4 +108,19 @@ test('reviewed lecture update keeps the public route and preserves a pending dra
     const state = { revision: 10, items: [existing] };
     assert.equal(mod.withApprovedContentUpdate(state, update), state);
   }
+});
+
+test('December 2026 source sync keeps original activity date, date zone and attachment paths', () => {
+  const find = id => archive.find(x => x.id === 'archive-notice-' + id).draft;
+  assert.deepEqual(find(70948).groupIds, ['taipei']);
+  assert.equal(find(70948).date, '2026-12-20');
+  assert.equal(find(70948).publishedDate, '2026-12-09');
+  assert.match(find(70948).links[0].url, /\.pdf$/);
+  assert.equal(find(70937).date, '2027-01-09');
+  assert.equal(find(70937).publishedDate, '2026-12-06');
+  assert.equal(find(70928).date, '');
+  assert.match(find(70928).body, /2027 年 1 月 1 日/);
+  assert.equal(find(70922).kind, 'record');
+  assert.equal(find(70922).date, '2026-11-15');
+  assert.equal(data.articles.find(x => x.category === '默觀月訊').sourceKey, 'notice:70926');
 });
