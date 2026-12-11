@@ -1,4 +1,5 @@
-import SeedPublication, { seedIssuePath, seedSearchEntries } from './SeedPublication'
+import SeedPublication, { EntryGuide, seedIssuePath, seedSearchEntries } from './SeedPublication'
+import articleGuides from './data/article-guides.json'
 import ContentManager, { ManagedArticle, ManagedPage, activityLabel, activityPath, usePublishedContent } from './ContentManager'
 import InstallPrompt from './InstallPrompt'
 import PwaRefresh from './PwaRefresh'
@@ -598,10 +599,11 @@ function ArticlePage() {
   const article = articles.find((item) => item.slug === slug)
   const item = article
   if (!item) return <ManagedArticle legacySlug={slug} />
+  const guide = articleGuides[item.slug as keyof typeof articleGuides]
   return (
     <article className="article-page">
       <header><div className="shell article-header"><span className="tag">{item.category}</span><h1>{item.title}</h1><div><time>{item.date}</time><span>{item.author}</span></div></div></header>
-      <div className="shell article-body"><aside><SacredMark compact /><span>在基督的愛內<br />共同成長</span></aside><div className="prose"><p className="source-note">發布日期：{formatDate(item.date)}；活動日期請依內文與行事曆查閱。</p>{item.content.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{item.links?.map((link) => <p key={link.url}><OfficialSource url={link.url} label={link.label} /></p>)}<hr /><p className="source-note">本頁為原官網公開內容的新版摘要。歷史資料、活動細節及完整影像以小會正式公告為準。</p><OfficialSource url={item.sourceUrl} /></div></div>
+      <div className="shell article-body"><aside><SacredMark compact /><span>在基督的愛內<br />共同成長</span></aside><div className="prose"><p className="source-note">發布日期：{formatDate(item.date)}；活動日期請依內文與行事曆查閱。</p>{guide ? <EntryGuide guide={guide} /> : item.content.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{item.links?.map((link) => <p key={link.url}><OfficialSource url={link.url} label={link.label} /></p>)}<hr /><p className="source-note">{guide ? '本站提供原創導讀；完整月訊、經文與書籍選讀請見原文。' : '本頁為原官網公開內容的新版摘要。歷史資料、活動細節及完整影像以小會正式公告為準。'}</p><OfficialSource url={item.sourceUrl} /></div></div>
     </article>
   )
 }

@@ -40,7 +40,7 @@ function OriginalLink({ url, label }: { url: string; label: string }) {
   return <a className="text-link official-source" href={url} target="_blank" rel="noreferrer">{label} <ExternalLink size={15} aria-hidden="true" /></a>
 }
 
-function EntryGuide({ guide }: { guide: NonNullable<SeedEntry['guide']> }) {
+export function EntryGuide({ guide }: { guide: NonNullable<SeedEntry['guide']> }) {
   return <div className="seed-body">
     <p><strong>小會導讀</strong></p>
     <p>{guide.intro}</p>
@@ -136,7 +136,7 @@ function SeedContinuousReader({ articles, sourceUrl }: { articles: SeedEntry[]; 
             : bodies?.[String(item.id)] && <div className="seed-body" dangerouslySetInnerHTML={{ __html: bodies[String(item.id)] }} />}
           <div className="seed-reader__actions">
             <a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.summary ? '前往原文閱讀全文' : '查看原刊文章'}</a>
-            {item.publisherUrl && <a href={item.publisherUrl} target="_blank" rel="noreferrer">{item.guide ? '到梵蒂岡新聞網讀全文' : '刊載來源'}</a>}
+            {item.publisherUrl && <a href={item.publisherUrl} target="_blank" rel="noreferrer">{item.guide ? (item.publisher === '梵蒂岡新聞網' ? '到梵蒂岡新聞網讀全文' : '閱讀原刊 PDF') : '刊載來源'}</a>}
             {item.relatedLinks?.map(link => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}
           </div>
         </section>)}
@@ -200,7 +200,7 @@ export default function SeedPublication() {
       <EntryBody key={entry.id} issue={issue as Edition} entry={entry} />
       <div className="source-links">
         <OriginalLink url={entry.sourceUrl} label={entry.summary ? '在原官網閱讀全文' : '查看原官網文章'} />
-        {entry.publisherUrl && <OriginalLink url={entry.publisherUrl} label={entry.guide ? '到梵蒂岡新聞網讀全文' : '前往刊載來源'} />}
+        {entry.publisherUrl && <OriginalLink url={entry.publisherUrl} label={entry.guide ? (entry.publisher === '梵蒂岡新聞網' ? '到梵蒂岡新聞網讀全文' : '閱讀原刊 PDF') : '前往刊載來源'} />}
         {entry.relatedLinks?.map(link => <OriginalLink key={link.url} url={link.url} label={link.label} />)}
       </div>
     </div>
