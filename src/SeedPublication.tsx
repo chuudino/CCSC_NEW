@@ -12,6 +12,7 @@ type SeedEntry = {
   publisher?: string
   publisherUrl?: string
   summary?: string
+  guide?: { intro: string; sections: { title: string; text: string }[] }
   relatedLinks?: { label: string; url: string }[]
 }
 type Edition = keyof typeof index
@@ -39,12 +40,23 @@ function OriginalLink({ url, label }: { url: string; label: string }) {
   return <a className="text-link official-source" href={url} target="_blank" rel="noreferrer">{label} <ExternalLink size={15} aria-hidden="true" /></a>
 }
 
+function EntryGuide({ guide }: { guide: NonNullable<SeedEntry['guide']> }) {
+  return <div className="seed-body">
+    <p><strong>小會導讀</strong></p>
+    <p>{guide.intro}</p>
+    {guide.sections.map(section => <div key={section.title}>
+      <h3>{section.title}</h3>
+      <p>{section.text}</p>
+    </div>)}
+  </div>
+}
+
 function EntryBody({ issue, entry }: { issue: Edition; entry: SeedEntry }) {
   const [body, setBody] = useState<string>()
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    if (entry.summary) return
+    if (entry.summary || entry.guide) return
     let active = true
     loadBodies[issue]().then(({ default: articles }) => {
       if (!active) return
@@ -55,8 +67,9 @@ function EntryBody({ issue, entry }: { issue: Edition; entry: SeedEntry }) {
       if (active) setFailed(true)
     })
     return () => { active = false }
-  }, [issue, entry.id, entry.summary])
+  }, [issue, entry.id, entry.summary, entry.guide])
 
+  if (entry.guide) return <EntryGuide guide={entry.guide} />
   if (entry.summary) return <><h2>文章摘要</h2><p>{entry.summary}</p></>
   if (failed) return <p role="alert">文章暫時無法載入，請使用下方原官網連結閱讀。</p>
   if (!body) return <p role="status">正在載入文章…</p>
@@ -93,7 +106,7 @@ function SeedContinuousReader({ articles, sourceUrl }: { articles: SeedEntry[]; 
     <header className="seed-reader__top">
       <p className="seed-reader__eyebrow">小會刊物・連續閱讀</p>
       <h1>《芥子》第 73 期</h1>
-      <p>依原刊目錄連續閱讀；轉載條目保留摘要及原文連結。</p>
+      <p>依原刊目錄連續閱讀；轉載條目提供摘要或導讀，並保留原文連結。</p>
       <div className="seed-reader__controls" role="group" aria-label="閱讀設定">
         <label>字級 <input type="range" min="16" max="30" value={font} onChange={event => setFont(Number(event.target.value))} /><output>{font} px</output></label>
         <label>色調 <select value={tone} onChange={event => setTone(event.target.value as Tone)}>
@@ -118,12 +131,12 @@ function SeedContinuousReader({ articles, sourceUrl }: { articles: SeedEntry[]; 
         {articles.map(item => <section className="seed-reader__chapter" key={item.id} id={'seed-entry-' + item.id} tabIndex={-1} aria-labelledby={'seed-title-' + item.id}>
           <h2 id={'seed-title-' + item.id}>{item.title}</h2>
           {(item.author || item.publisher) && <p className="seed-reader__byline">{item.author || item.publisher}</p>}
-          {item.summary
+          {item.guide ? <EntryGuide guide={item.guide} /> : item.summary
             ? <><p className="seed-reader__byline">轉載摘要</p><p>{item.summary}</p></>
             : bodies?.[String(item.id)] && <div className="seed-body" dangerouslySetInnerHTML={{ __html: bodies[String(item.id)] }} />}
           <div className="seed-reader__actions">
             <a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.summary ? '前往原文閱讀全文' : '查看原刊文章'}</a>
-            {item.publisherUrl && <a href={item.publisherUrl} target="_blank" rel="noreferrer">刊載來源</a>}
+            {item.publisherUrl && <a href={item.publisherUrl} target="_blank" rel="noreferrer">{item.guide ? '到梵蒂岡新聞網讀全文' : '刊載來源'}</a>}
             {item.relatedLinks?.map(link => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}
           </div>
         </section>)}
@@ -183,11 +196,11 @@ export default function SeedPublication() {
       {entry.author && <div>{entry.author}</div>}
     </div></header>
     <div className="shell prose seed-reading">
-      {entry.publisher && <p>刊載來源：{entry.publisher}</p>}
+      {entry.publisher && <p>{entry.guide ? '原報導來源' : '刊載來源'}：{entry.publisher}</p>}
       <EntryBody key={entry.id} issue={issue as Edition} entry={entry} />
       <div className="source-links">
         <OriginalLink url={entry.sourceUrl} label={entry.summary ? '在原官網閱讀全文' : '查看原官網文章'} />
-        {entry.publisherUrl && <OriginalLink url={entry.publisherUrl} label="前往刊載來源" />}
+        {entry.publisherUrl && <OriginalLink url={entry.publisherUrl} label={entry.guide ? '到梵蒂岡新聞網讀全文' : '前往刊載來源'} />}
         {entry.relatedLinks?.map(link => <OriginalLink key={link.url} url={link.url} label={link.label} />)}
       </div>
     </div>
